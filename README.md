@@ -28,7 +28,7 @@
 - **Starfield background** — canvas animation, automatically paused on `prefers-reduced-motion`
 - **FR / EN i18n** — `localStorage` persistence, `de` / `it` → English fallback
 - **WhatsApp privacy** — phone number hidden behind Cloudflare Worker + Turnstile CAPTCHA
-- **Locale-aware CV link** — resolves to `cv.thomastp.ch/cv-fr.pdf` or `cv-en.pdf` based on the active language
+- **Locale-aware CV link** — resolves to `thomastp.ch/cv-fr.pdf` or `cv-en.pdf` based on the active language
 - **GitHub stats widget** — live follower + repo count, `sessionStorage` cached (1 req/session)
 - **Dark / light mode** — Tailwind `dark:` classes, theme-adaptive favicons + OG image
 - **Static build** — zero server, Astro static output deployed as Cloudflare Worker static assets

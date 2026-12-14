@@ -6,11 +6,11 @@ describe('getLinkUrl', () => {
   if (!cvLink) throw new Error('cv link missing from links data');
 
   it('resolves the French CV url for locale "fr"', () => {
-    expect(getLinkUrl(cvLink, 'fr')).toBe('https://cv.thomastp.ch/cv-fr.pdf');
+    expect(getLinkUrl(cvLink, 'fr')).toBe('https://thomastp.ch/cv-fr.pdf');
   });
 
   it('resolves the English CV url for locale "en"', () => {
-    expect(getLinkUrl(cvLink, 'en')).toBe('https://cv.thomastp.ch/cv-en.pdf');
+    expect(getLinkUrl(cvLink, 'en')).toBe('https://thomastp.ch/cv-en.pdf');
   });
 
   it('leaves non-CV links untouched regardless of locale', () => {

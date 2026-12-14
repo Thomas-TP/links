@@ -27,7 +27,7 @@ export const links: LinkItem[] = [
   {
     id: 'cv',
     // Resolved per-locale by getLinkUrl below.
-    url: 'https://cv.thomastp.ch/cv-fr.pdf',
+    url: 'https://thomastp.ch/cv-fr.pdf',
     icon: 'file',
   },
   {
@@ -46,7 +46,7 @@ export const links: LinkItem[] = [
 
 export function getLinkUrl(link: LinkItem, locale: Locale): string {
   if (link.id === 'cv') {
-    return `https://cv.thomastp.ch/cv-${locale}.pdf`;
+    return `https://thomastp.ch/cv-${locale}.pdf`;
   }
   return link.url;
 }
