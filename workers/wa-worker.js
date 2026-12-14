@@ -1,16 +1,4 @@
-/**
- * Cloudflare Worker — WhatsApp redirect protégé par Cloudflare Turnstile
- *
- * Déploiement :
- *   1. Installe Wrangler : npm install -g wrangler
- *   2. Authentifie-toi   : wrangler login
- *   3. Déploie           : wrangler deploy
- *   4. Ajoute les secrets (phone number et clés Turnstile ne sont JAMAIS dans le code) :
- *        wrangler secret put TURNSTILE_SITE_KEY   <- clé publique  (Cloudflare > Turnstile)
- *        wrangler secret put TURNSTILE_SECRET     <- clé secrète   (Cloudflare > Turnstile)
- *        wrangler secret put WA_NUMBER            <- ex: 41763764551 (sans + ni espaces)
- *   5. (Optionnel) Ajoute le domaine personnalisé: wa.thomastp.ch dans le dashboard Cloudflare Workers
- */
+/* Standalone WhatsApp Worker. Use cf from this directory. Configure Turnstile and WA_NUMBER in Cloudflare. */
 
 function htmlPage(siteKey) {
   return `<!DOCTYPE html>

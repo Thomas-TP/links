@@ -60,7 +60,7 @@ To redeploy manually from a local checkout:
 
 ```bash
 bun run build
-bunx wrangler deploy
+bun run cf deploy dist
 ```
 
 ---
@@ -103,13 +103,13 @@ links/
 │
 ├─ workers/
 │   ├─ wa-worker.js                 # Separate Cloudflare Worker — Turnstile + WhatsApp redirect
-│   └─ wrangler.toml                # Its own Worker config
+│   └─ cloudflare.config.ts                # Its own Worker config
 │
 ├─ scripts/
 │   └─ generate-og.mjs              # OG PNG generator (sharp — 1200×1200)
 │
 ├─ astro.config.mjs                 # Astro + @astrojs/react + @tailwindcss/vite
-├─ wrangler.jsonc                   # Cloudflare Worker config (static assets from ./dist)
+├─ cloudflare.config.ts                   # Cloudflare Worker config (static assets from ./dist)
 ├─ .oxlintrc.json / .oxfmtrc.json   # Lint + format config
 └─ bun.lock
 ```
