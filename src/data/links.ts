@@ -50,3 +50,7 @@ export function getLinkUrl(link: LinkItem, locale: Locale): string {
   }
   return link.url;
 }
+
+export function getOnlineCV(locale: Locale): string {
+  return locale === 'fr' ? 'https://thomastp.ch/cv/' : 'https://thomastp.ch/en/resume/';
+}

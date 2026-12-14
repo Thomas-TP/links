@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getLinkUrl, links } from './links';
+import { getLinkUrl, getOnlineCV, links } from './links';
 
 describe('getLinkUrl', () => {
   const cvLink = links.find((l) => l.id === 'cv');
@@ -20,4 +20,9 @@ describe('getLinkUrl', () => {
       expect(getLinkUrl(link, 'en')).toBe(link.url);
     }
   });
+});
+
+it('opens the HTML CV in the selected language', () => {
+  expect(getOnlineCV('fr')).toBe('https://thomastp.ch/cv/');
+  expect(getOnlineCV('en')).toBe('https://thomastp.ch/en/resume/');
 });

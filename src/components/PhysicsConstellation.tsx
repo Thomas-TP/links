@@ -1,3 +1,4 @@
+import OnlineCV from './OnlineCV';
 import { motion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getLinkUrl, links } from '@/data/links';
@@ -633,11 +634,7 @@ export default function PhysicsConstellation({ t, locale, onDownload, onCopyEmai
           const linkData = t.links[link.id as keyof typeof t.links];
           const url = getLinkUrl(link, locale);
           return (
-            <a
-              href={url}
-              target={url.startsWith('mailto:') || link.isDownload ? undefined : '_blank'}
-              rel={url.startsWith('mailto:') || link.isDownload ? undefined : 'noopener noreferrer'}
-              download={link.isDownload ? '' : undefined}
+            <div
               key={link.id}
               ref={(el) => {
                 nodeElemsRef.current[i] = el;
@@ -650,47 +647,57 @@ export default function PhysicsConstellation({ t, locale, onDownload, onCopyEmai
                 scale: '0',
                 transition: 'opacity 0.4s ease, scale 0.5s cubic-bezier(.34,1.56,.64,1)',
               }}
-              onPointerDown={(e) => handleNodePointerDown(e, i)}
-              onPointerEnter={() => handlePointerEnter(i)}
-              onPointerLeave={() => handlePointerLeave(i)}
-              onDoubleClick={() => handleDoubleClick(i)}
-              onClick={(e) => {
-                if (dragDistRef.current >= 8) {
-                  e.preventDefault();
-                } else if (link.isDownload && onDownload) {
-                  onDownload(t.links[link.id as keyof typeof t.links].label);
-                }
-              }}
             >
-              <div className="group relative flex flex-col items-center gap-3">
-                <div className="absolute -inset-5 rounded-full bg-gradient-to-br from-zinc-300/20 to-zinc-400/20 dark:from-zinc-800/20 dark:to-zinc-700/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                <div className="p-[1.5px] rounded-2xl bg-gradient-to-br from-zinc-300/40 to-zinc-400/40 dark:from-zinc-800/40 dark:to-zinc-700/40 group-hover:from-zinc-400/80 group-hover:to-zinc-500/80 dark:group-hover:from-zinc-700/80 dark:group-hover:to-zinc-600/80 transition-all duration-400">
-                  <div className="relative p-5 rounded-2xl bg-white/90 dark:bg-white/[0.07] backdrop-blur-xl shadow-lg">
-                    <Icon className="w-9 h-9 text-gray-700 dark:text-white/90 group-hover:text-zinc-600 dark:text-zinc-400 dark:group-hover:text-accent-cyan transition-colors duration-300 pointer-events-none" />
-                    <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-600 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer pointer-events-none" />
+              <a
+                href={url}
+                target={url.startsWith('mailto:') || link.isDownload ? undefined : '_blank'}
+                rel={
+                  url.startsWith('mailto:') || link.isDownload ? undefined : 'noopener noreferrer'
+                }
+                download={link.isDownload ? '' : undefined}
+                onPointerDown={(e) => handleNodePointerDown(e, i)}
+                onPointerEnter={() => handlePointerEnter(i)}
+                onPointerLeave={() => handlePointerLeave(i)}
+                onDoubleClick={() => handleDoubleClick(i)}
+                onClick={(e) => {
+                  if (dragDistRef.current >= 8) {
+                    e.preventDefault();
+                  } else if (link.isDownload && onDownload) {
+                    onDownload(t.links[link.id as keyof typeof t.links].label);
+                  }
+                }}
+              >
+                <div className="group relative flex flex-col items-center gap-3">
+                  <div className="absolute -inset-5 rounded-full bg-gradient-to-br from-zinc-300/20 to-zinc-400/20 dark:from-zinc-800/20 dark:to-zinc-700/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                  <div className="p-[1.5px] rounded-2xl bg-gradient-to-br from-zinc-300/40 to-zinc-400/40 dark:from-zinc-800/40 dark:to-zinc-700/40 group-hover:from-zinc-400/80 group-hover:to-zinc-500/80 dark:group-hover:from-zinc-700/80 dark:group-hover:to-zinc-600/80 transition-all duration-400">
+                    <div className="relative p-5 rounded-2xl bg-white/90 dark:bg-white/[0.07] backdrop-blur-xl shadow-lg">
+                      <Icon className="w-9 h-9 text-gray-700 dark:text-white/90 group-hover:text-zinc-600 dark:text-zinc-400 dark:group-hover:text-accent-cyan transition-colors duration-300 pointer-events-none" />
+                      <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-600 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer pointer-events-none" />
+                    </div>
                   </div>
+                  {link.id === 'email' && onCopyEmail && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onCopyEmail(url.replace('mailto:', ''));
+                      }}
+                      onPointerDown={(e) => e.stopPropagation()}
+                      aria-label={locale === 'fr' ? "Copier l'adresse email" : 'Copy email address'}
+                      title={locale === 'fr' ? "Copier l'adresse email" : 'Copy email address'}
+                      className="absolute -top-1.5 -right-1.5 z-10 p-1.5 rounded-full bg-white dark:bg-zinc-900 border border-gray-200/60 dark:border-white/10 shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                    >
+                      <CopyIcon className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <span className="text-sm font-semibold text-gray-600 dark:text-white/70 group-hover:text-zinc-600 dark:text-zinc-400 dark:group-hover:text-accent-cyan transition-colors whitespace-nowrap font-heading pointer-events-none select-none">
+                    {linkData.label}
+                  </span>
                 </div>
-                {link.id === 'email' && onCopyEmail && (
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      onCopyEmail(url.replace('mailto:', ''));
-                    }}
-                    onPointerDown={(e) => e.stopPropagation()}
-                    aria-label={locale === 'fr' ? "Copier l'adresse email" : 'Copy email address'}
-                    title={locale === 'fr' ? "Copier l'adresse email" : 'Copy email address'}
-                    className="absolute -top-1.5 -right-1.5 z-10 p-1.5 rounded-full bg-white dark:bg-zinc-900 border border-gray-200/60 dark:border-white/10 shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white"
-                  >
-                    <CopyIcon className="w-3.5 h-3.5" />
-                  </button>
-                )}
-                <span className="text-sm font-semibold text-gray-600 dark:text-white/70 group-hover:text-zinc-600 dark:text-zinc-400 dark:group-hover:text-accent-cyan transition-colors whitespace-nowrap font-heading pointer-events-none select-none">
-                  {linkData.label}
-                </span>
-              </div>
-            </a>
+              </a>
+              {link.id === 'cv' && <OnlineCV locale={locale} />}
+            </div>
           );
         })}
 
