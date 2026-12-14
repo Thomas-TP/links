@@ -4,7 +4,7 @@ export const translations = {
     subtitle: 'Apprenti CFC Informaticien',
     subtitleDetail: 'Exploitation & Infrastructure · 3ème année',
     location: 'Arc lémanique, Suisse',
-    available: 'Disponible dès juillet 2026',
+    available: 'Disponible dès août 2027',
     links: {
       github: { label: 'GitHub', desc: 'Mes projets & contributions' },
       linkedin: { label: 'LinkedIn', desc: 'Mon profil professionnel' },
@@ -28,7 +28,7 @@ export const translations = {
     subtitle: 'IT Apprentice (CFC)',
     subtitleDetail: 'Operations & Infrastructure · 3rd year',
     location: 'Lake Geneva region, Switzerland',
-    available: 'Available from July 2026',
+    available: 'Available from August 2027',
     links: {
       github: { label: 'GitHub', desc: 'My projects & contributions' },
       linkedin: { label: 'LinkedIn', desc: 'My professional profile' },
